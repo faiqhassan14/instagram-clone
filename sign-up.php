@@ -10,32 +10,37 @@ if (isset($_SESSION['ticket'])) {
 <html lang="en">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Instagram Sign Up</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
         body {
-            background-color: #000;
-            color: #fff;
+            background-color: #ffffff;
+            color: #262626;
             display: flex;
             justify-content: center;
             align-items: center;
-            height: 100vh;
+            min-height: 100vh;
             margin: 0;
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            padding: 20px;
         }
         .card {
-            background-color: #000;
-            border: none;
+            background-color: #ffffff;
+            border: 1px solid #dbdbdb;
             text-align: center;
             padding: 20px;
             width: 100%;
             max-width: 350px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            border-radius: 8px;
         }
         .card-title {
             font-family: 'Grand Hotel', cursive;
             font-size: 2.5rem;
             margin-bottom: 1.5rem;
-            color: #fff;
+            color: #262626;
         }
         .btn-facebook {
             background-color: #3b5998;
@@ -45,6 +50,7 @@ if (isset($_SESSION['ticket'])) {
             padding: 0.75rem;
             font-weight: 500;
             margin-bottom: 1.5rem;
+            border-radius: 4px;
         }
         .btn-facebook:hover {
             background-color: #2d4373;
@@ -59,18 +65,28 @@ if (isset($_SESSION['ticket'])) {
         .or-divider::before, .or-divider::after {
             content: '';
             flex: 1;
-            border-bottom: 1px solid #8e8e8e;
+            border-bottom: 1px solid #dbdbdb;
         }
         .or-divider span {
             padding: 0 1rem;
+            color: #8e8e8e;
+            font-size: 0.875rem;
+            font-weight: 500;
         }
         .form-control {
-            background-color: #262626;
-            color: #fff;
-            border: 1px solid #333;
+            background-color: #fafafa;
+            color: #262626;
+            border: 1px solid #dbdbdb;
             border-radius: 4px;
             margin-bottom: 0.75rem;
             padding: 0.75rem;
+            font-size: 0.875rem;
+        }
+        .form-control:focus {
+            background-color: #fafafa;
+            color: #262626;
+            border-color: #a8a8a8;
+            box-shadow: none;
         }
         .form-control::placeholder {
             color: #8e8e8e;
@@ -89,12 +105,15 @@ if (isset($_SESSION['ticket'])) {
             background-color: #007bb5;
         }
         .text-muted {
-            font-size: 0.875rem;
+            font-size: 0.75rem;
             color: #8e8e8e !important;
+            line-height: 1.4;
+            margin-bottom: 1rem;
         }
         .text-muted a {
-            color: #0095f6;
+            color: #00376b;
             text-decoration: none;
+            font-weight: 500;
         }
         .text-muted a:hover {
             text-decoration: underline;
@@ -106,6 +125,33 @@ if (isset($_SESSION['ticket'])) {
         }
         .login-link:hover {
             text-decoration: underline;
+        }
+        
+        /* Responsive adjustments */
+        @media (max-width: 576px) {
+            body {
+                padding: 10px;
+            }
+            .card {
+                border: none;
+                box-shadow: none;
+                padding: 15px;
+            }
+            .card-title {
+                font-size: 2rem;
+            }
+        }
+        
+        @media (max-width: 400px) {
+            .card {
+                padding: 10px;
+            }
+            .form-control {
+                padding: 0.6rem;
+            }
+            .btn-facebook, .btn-signup {
+                padding: 0.6rem;
+            }
         }
     </style>
 </head>
